@@ -1,4 +1,4 @@
-# DSA-
+# DSA
 # CSE Class Work Repository
 
 Welcome to our collaborative CSE repository!
@@ -23,9 +23,6 @@ This repository is created for all classmates to share and maintain their academ
 ## Subjects
 - Java
 - Data Structures and Algorithms
-- HTML, CSS and JavaScript
-- DBMS
-- Python
 - Projects
 
 **Let's learn, practice and grow together!**
