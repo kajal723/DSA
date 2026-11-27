@@ -1,3 +1,4 @@
+package Cyrusrana;
 import java.util.*;
 
 class MWEIGHT {
