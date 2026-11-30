@@ -16,7 +16,7 @@ public class province_bfs {
             visited[i] = 1;
 
             while(!queue.isEmpty()){
-                int curr = q.poll();
+                int curr = queue.poll();
                 for(int j=0;j<isConnected.length;j++){
                     if(isConnected[curr][j] ==1 && visited[j]==0){
                         visited[j]=1;
