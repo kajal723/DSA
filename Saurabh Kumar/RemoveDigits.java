@@ -1,6 +1,6 @@
 import java.util.Scanner;
  
-public class soln {
+public class RemoveDigits {
     
     public static int helper(int n) {
         int res = 0;
