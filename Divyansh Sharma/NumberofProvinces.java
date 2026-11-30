@@ -1,25 +1,25 @@
 class Solution {
+    public void dfs(int i, int[][] adj, boolean[] vis) {
+        vis[i] = true;
+
+        for (int j = 0; j < adj[i].length; j++) {
+            if (adj[i][j] == 1 && !vis[j]) {
+                dfs(j, adj, vis);
+            }
+        }
+    }
     public int findCircleNum(int[][] isConnected) {
-// code here
+        int numOfProvinces = 0;
         int n = isConnected.length;
-        boolean visited[] = new boolean[n];
-        int count = 0;
+        boolean[] vis = new boolean[n];
 
         for (int i = 0; i < n; i++) {
-            if (!visited[i]) {
-                count++;
-                dfs(i, visited, isConnected);
+            if (!vis[i]) {
+                dfs(i, isConnected, vis);
+                numOfProvinces++;
             }
         }
-        return count;
-    }
 
-    void dfs(int curr, boolean visited[], int[][] adj) {
-        visited[curr] = true;
-        for (int i = 0; i < adj.length; i++) {
-            if (adj[curr][i] == 1 && !visited[i]) {
-                dfs(i, visited, adj);
-            }
-        }
+        return numOfProvinces;
     }
 }
