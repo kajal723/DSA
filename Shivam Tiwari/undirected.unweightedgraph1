@@ -8,7 +8,7 @@ class Graph1 {
 
         int n = sc.nextInt();
         int e = sc.nextInt();
-x
+
         int[][] adj = new int[n][n];
 
         for (int i = 0; i < e; i++) {
