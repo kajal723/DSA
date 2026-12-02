@@ -1,0 +1,65 @@
+import java.util.*;
+
+public class NumberOfDistinctIslands {
+
+    public static int countDistinctIslands(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+
+        boolean[][] visited = new boolean[m][n];
+        HashSet<String> set = new HashSet<>();
+
+        int[] row = {-1, 1, 0, 0};
+        int[] col = {0, 0, -1, 1};
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+
+                if (grid[i][j] == 1 && !visited[i][j]) {
+
+                    Queue<int[]> q = new LinkedList<>();
+                    List<String> shape = new ArrayList<>();
+
+                    q.add(new int[]{i, j});
+                    visited[i][j] = true;
+
+                    while (!q.isEmpty()) {
+                        int[] cell = q.poll();
+
+                        int r = cell[0];
+                        int c = cell[1];
+
+                        shape.add((r - i) + "," + (c - j));
+
+                        for (int k = 0; k < 4; k++) {
+                            int nr = r + row[k];
+                            int nc = c + col[k];
+
+                            if (nr >= 0 && nr < m && nc >= 0 && nc < n &&
+                                grid[nr][nc] == 1 && !visited[nr][nc]) {
+
+                                visited[nr][nc] = true;
+                                q.add(new int[]{nr, nc});
+                            }
+                        }
+                    }
+
+                    set.add(shape.toString());
+                }
+            }
+        }
+
+        return set.size();
+    }
+
+    public static void main(String[] args) {
+        int[][] grid = {
+            {1, 1, 0, 0, 0},
+            {1, 0, 0, 1, 1},
+            {0, 0, 0, 1, 0},
+            {1, 1, 0, 0, 0}
+        };
+
+        System.out.println(countDistinctIslands(grid));
+    }
+}
