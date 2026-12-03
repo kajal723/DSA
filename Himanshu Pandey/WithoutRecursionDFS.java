@@ -1,7 +1,9 @@
 
 import java.util.*;
 
-public class IterativeDFS {
+public class WithoutRecursionDfs {
+    
+
     public static void dfs(int start, ArrayList<ArrayList<Integer>> adj, int V) {
         boolean[] visited = new boolean[V];
         Stack<Integer> st = new Stack<>();
