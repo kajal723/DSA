@@ -1,0 +1,106 @@
+import java.util.*;
+
+public class Labyrinth {
+
+    static int n, m;
+    static char[][] grid;
+    static boolean[][] visited;
+    static int[][] parentX, parentY;
+    static char[][] direction;
+
+    static int[] dx = {-1, 1, 0, 0};
+    static int[] dy = {0, 0, -1, 1};
+    static char[] move = {'U', 'D', 'L', 'R'};
+
+    public static void bfs(int sx, int sy) {
+        Queue<int[]> q = new LinkedList<>();
+
+        q.add(new int[]{sx, sy});
+        visited[sx][sy] = true;
+
+        while (!q.isEmpty()) {
+            int[] cell = q.poll();
+
+            int x = cell[0];
+            int y = cell[1];
+
+            for (int k = 0; k < 4; k++) {
+                int nx = x + dx[k];
+                int ny = y + dy[k];
+
+                if (nx >= 0 && nx < n && ny >= 0 && ny < m &&
+                    grid[nx][ny] != '#' && !visited[nx][ny]) {
+
+                    visited[nx][ny] = true;
+                    parentX[nx][ny] = x;
+                    parentY[nx][ny] = y;
+                    direction[nx][ny] = move[k];
+
+                    q.add(new int[]{nx, ny});
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        n = sc.nextInt();
+        m = sc.nextInt();
+
+        grid = new char[n][m];
+        visited = new boolean[n][m];
+
+        parentX = new int[n][m];
+        parentY = new int[n][m];
+        direction = new char[n][m];
+
+        int sx = 0, sy = 0;
+        int ex = 0, ey = 0;
+
+        for (int i = 0; i < n; i++) {
+            String s = sc.next();
+
+            for (int j = 0; j < m; j++) {
+                grid[i][j] = s.charAt(j);
+
+                if (grid[i][j] == 'A') {
+                    sx = i;
+                    sy = j;
+                }
+
+                if (grid[i][j] == 'B') {
+                    ex = i;
+                    ey = j;
+                }
+            }
+        }
+
+        bfs(sx, sy);
+
+        if (!visited[ex][ey]) {
+            System.out.println("NO");
+        } else {
+            StringBuilder path = new StringBuilder();
+
+            int x = ex;
+            int y = ey;
+
+            while (x != sx || y != sy) {
+                path.append(direction[x][y]);
+
+                int px = parentX[x][y];
+                int py = parentY[x][y];
+
+                x = px;
+                y = py;
+            }
+
+            path.reverse();
+
+            System.out.println("YES");
+            System.out.println(path.length());
+            System.out.println(path);
+        }
+    }
+}
