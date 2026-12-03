@@ -1,0 +1,25 @@
+class Solution {
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+    
+        int org = image[sr][sc];
+        if(org == color){
+            return image;
+        }
+        dfs(image,sr,sc,org,color);
+        return image;}
+        public void dfs(int[][]image , int r, int c , int org , int color){
+    
+       int  m = image.length;
+        int n = image[0].length;
+        if(r<0||c<0|| r>= m || c>=n){
+            return;
+        }
+        if(image[r][c]!= org){
+            return ; 
+        }
+     image[r][c]= color;
+    dfs(image,r+1,c, org, color);
+     dfs(image,r-1,c, org, color);
+      dfs(image,r,c+1, org, color);
+       dfs(image,r,c-1, org, color);
+        }}
