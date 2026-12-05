@@ -1,0 +1,28 @@
+import java.util.*;
+public class UDL {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the number of vertices: ");
+        int v = sc.nextInt();
+        System.out.println("Enter the number of edges: ");
+        int e=sc.nextInt();
+        ArrayList<ArrayList<Integer>> adj=new ArrayList<ArrayList<Integer>>(v);
+        for(int i=0;i<v;i++){
+            adj.add(new ArrayList<Integer>());
+        }
+        for(int i=0;i<e;i++){
+            System.out.println("Enter the edge: ");
+            int a=sc.nextInt();
+            int b=sc.nextInt();
+            adj.get(a).add(b);
+        }
+        System.out.println("The adjacency list is: ");
+        for(int i=0;i<v;i++){
+            System.out.print("Vertex " + i + ": ");
+            for(int j=0;j<adj.get(i).size();j++){
+                System.out.print(adj.get(i).get(j) + " ");
+            }
+            System.out.println();
+        }
+    }
+}
